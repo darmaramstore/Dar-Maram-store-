@@ -1,1 +1,2 @@
-Build the approved Dar Maram Android package from dar-maram-app-public.zip using the workflow at .github/workflows/android-apk.yml.
+Review-only rebuild trigger — 2026-11-29.
+Rebuild the current Dar Maram Android review source on this branch to renew and re-verify the signed APK/AAB artifacts. This is not a public release or deployment. Keep main unchanged.
