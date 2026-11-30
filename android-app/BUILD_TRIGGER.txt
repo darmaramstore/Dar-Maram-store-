@@ -1,2 +1,2 @@
-Review-only rebuild trigger — 2026-11-29.
-Rebuild the current Dar Maram Android review source on this branch to renew and re-verify the signed APK/AAB artifacts. This is not a public release or deployment. Keep main unchanged.
+Review-only reproducibility rebuild trigger — 2026-11-30.
+Rebuild the unchanged Dar Maram Android application source on this isolated review branch to independently verify the signed APK/AAB artifacts and refresh their short-lived workflow artifacts. No product data or images are added by this marker. This is not a public release or deployment. Keep main unchanged.
