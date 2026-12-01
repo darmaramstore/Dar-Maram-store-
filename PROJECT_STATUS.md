@@ -68,3 +68,15 @@ Updated: 2026-11-30
 5. Review and pin the unpinned actions in the CodeQL workflow separately, without changing `main` unless explicitly approved.
 
 No public release, deployment, domain connection, merge to `main`, or app-store submission has been performed.
+
+
+## Audit update — 2026-12-01
+- GitHub repository permissions were confirmed: admin, maintain, and push are available to the connected account.
+- Current review branch: `app-review/repro-build-20261130`. GitHub compare reports 32 commits ahead of `main` and 0 behind after the two 2026-12-01 workflow-hardening/rebuild-trigger commits. The earlier 27-commit figure above is stale.
+- `main` remains at `815c0efaab4b46af9d85c6c5127e36f75cac78a2`; no changes were made to it.
+- Commit `a84f9be16bcd6b42d325db39e6160a03ac940988` pins the CodeQL workflow actions: `actions/checkout` to `3d3c42e5aac5ba805825da76410c181273ba90b1` (v7.0.1), and both CodeQL init/analyze actions to `33d7b85da1a04171e211befe2c739303b9a4c066` (v4.39.3). The workflow now also runs on `app-review/**` pushes so the fix can be validated without changing `main`.
+- Commit `ae2229d94f4a332c87aac16ad66b220014a7f59b` updates the Android review build trigger for 2026-12-01. The connector's commit-status endpoint currently returns no status records for that commit, and the available GitHub integration does not expose a list-all-workflow-runs operation; therefore a new 2026-12-01 Actions run/result has not been confirmed in this audit.
+- The latest verified installable APK remains from Release run `46405050021` on 2026-11-30, artifact `15369979940`, source commit `06279b1f2fac1636ce954e7b8cf0c9c7380e35f9`. It was downloaded again on 2026-12-01. The artifact ZIP digest matches GitHub's recorded digest, the ZIP integrity test passed, and the extracted APK SHA-256 matches the workflow-generated checksum: `c7dc22c6e80233f3f6169ee7fd4081c10b74950ddaa99d666da68a1b6fb3fa60`.
+- The successful Release job log confirms `BUILD SUCCESSFUL`, APK V1 and V2 signature verification true, one signer, and certificate SHA-256 `3f2571040fe06bea618286bd1fbb26621133bb9643837e988655ad632592555a`.
+- The supplier catalog remains header-only; no product rows, prices, sizes, or unapproved preview images were imported.
+- No public release, deployment, domain connection, merge to `main`, or app-store submission has been performed.
