@@ -1,2 +1,2 @@
-Review-only reproducibility rebuild trigger — 2026-11-30.
-Rebuild the unchanged Dar Maram Android application source on this isolated review branch to independently verify the signed APK/AAB artifacts and refresh their short-lived workflow artifacts. No product data or images are added by this marker. This is not a public release or deployment. Keep main unchanged.
+Review-only rebuild trigger — 2026-12-01.
+Rebuild the unchanged Dar Maram Android application source on this isolated review branch to re-verify the signed APK/AAB after the workflow security review. The CodeQL workflow now pins third-party actions to full commit SHAs and includes app-review branches for validation. No product data or images are added by this marker. This is not a public release or deployment. Keep main unchanged.
