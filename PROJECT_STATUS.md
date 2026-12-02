@@ -80,3 +80,20 @@ No public release, deployment, domain connection, merge to `main`, or app-store 
 - The successful Release job log confirms `BUILD SUCCESSFUL`, APK V1 and V2 signature verification true, one signer, and certificate SHA-256 `3f2571040fe06bea618286bd1fbb26621133bb9643837e988655ad632592555a`.
 - The supplier catalog remains header-only; no product rows, prices, sizes, or unapproved preview images were imported.
 - No public release, deployment, domain connection, merge to `main`, or app-store submission has been performed.
+
+
+## Audit update — 2026-12-02
+
+- Rechecked repository permissions: admin, maintain, pull, and push are available. The repository remains public; the review branch is therefore readable publicly, but no public GitHub Release or store publication was created.
+- GitHub compare reports `app-review/repro-build-20261130` is 33 commits ahead of `main` and 0 behind. `main` remains at `815c0efaab4b46af9d85c6c5127e36f75cac78a2`.
+- The 2026-12-01 signed Release workflow run [46631931701](https://github.com/darmaramstore/Dar-Maram-store-/actions/runs/46631931701), run number 17, on commit `ae2229d94f4a332c87aac16ad66b220014a7f59b`, completed successfully. All 14 release steps succeeded, including signing-secret validation, catalog tests/import, Gradle release build, apksigner verification, checksum generation, artifact uploads, and removal of the temporary signing key.
+- The release log reports 9 catalog tests passed, 0 supplier products validated, and explicitly states that the empty CSV template generated no placeholder products or images. Gradle reported `BUILD SUCCESSFUL in 27s`.
+- Signed APK artifact ID: `15479950521`; AAB artifact ID: `15480205122`; checksum artifact ID: `15477754883`. Debug APK artifact ID: `15480005451`. These artifacts were unexpired at this audit and expire 2026-12-15 around 10:59 UTC.
+- Downloaded the signed APK artifact ZIP and confirmed its SHA-256 matches GitHub's artifact digest: `b00be15e13b4cfb26aa4f024e4dbb90fd8c92a29f616c9363ad3406c6f17be28`. ZIP integrity passed. Extracted `app-release.apk` is 370,325 bytes, identified as an Android APK, and contains `AndroidManifest.xml`, `classes.dex`, and V1 signature entries. Its SHA-256 `f373ad04665a0ebcc7bac5a9c45c88fabd014ac705c33b0d0bce5df9faf8b39f` matches the workflow-generated checksum file exactly.
+- AAB artifact ZIP digest matches GitHub's digest `aaba982687907428219e2b985e5fc06c64622170f6e3eae0768ef85f02cefc43`; extracted AAB SHA-256 `414718eae64e41f379e6d200f903dc305ccbd73b7a6bca3c7ccea7614c250af6` matches the workflow checksum.
+- Release log confirms apksigner V1 and V2 verification are true. V3/V3.1/V3.2/V4 are false. Certificate SHA-256 remains `3f2571040fe06bea618286bd1fbb26621133bb9643837e988655ad632592555a`.
+- Debug workflow run [46631931756](https://github.com/darmaramstore/Dar-Maram-store-/actions/runs/46631931756), run number 52, also succeeded and uploaded debug APK artifact `15480005451`.
+- CodeQL run [46632222086](https://github.com/darmaramstore/Dar-Maram-store-/actions/runs/46632222086), run number 55, succeeded after action pinning. Checkout and CodeQL actions are pinned to full commit SHAs in the review branch.
+- Inspected Android source: the launcher activity opens `file:///android_asset/index.html` directly; no splash/intro screen is configured. The bundled page is Arabic RTL, uses the black/gold/cream palette, includes the WhatsApp link `https://wa.me/201119301092`, the full store address, and cash-on-delivery wording. No Shopify, medical/pharmacy, returns/exchanges, or extra payment method text was found in the inspected storefront.
+- The app remains a WebView wrapper with local cart/favorites. The catalog CSV is still header-only; the importer generated 0 products and the product grid remains intentionally empty. No product image, supplier code, price, or size was added.
+- No source-code or product-catalog changes were made in this audit. No merge to `main`, public GitHub Release, deployment, domain connection, or app-store submission was performed.
